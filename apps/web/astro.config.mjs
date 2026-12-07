@@ -103,6 +103,8 @@ export default defineConfig({
     optimizeDeps: {
       include: SERVER_OPTIMIZE_DEPS,
       entries: SERVER_OPTIMIZE_ENTRIES,
+      // MapLibre v6 worker bundling can fail during dependency pre-bundling.
+      exclude: ["maplibre-gl"],
     },
     resolve: {
       dedupe: ["react", "react-dom"],
