@@ -6,7 +6,8 @@ import type {
   GeoJsonProperties,
   Point,
 } from "geojson";
-import MapLibreGL, { type PopupOptions, type MarkerOptions } from "maplibre-gl";
+import * as MapLibreGL from "maplibre-gl";
+import type { MarkerOptions, PopupOptions } from "maplibre-gl";
 import {
   createContext,
   forwardRef,

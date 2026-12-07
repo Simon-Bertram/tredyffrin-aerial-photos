@@ -19,10 +19,26 @@ This monorepo declares **`packageManager: "bun@…"`** in the root [`package.jso
 - **`bunx <package> <args>`** — one-off CLIs when a script does not exist (not `npx`).
 - In **`apps/web`**, use `bun run build`, `bun run astro`, etc., as defined in that package’s `package.json`.
 
+## Shared dependencies (Bun catalog)
+
+Root [`package.json`](package.json) `workspaces.catalog` is the single source of
+truth for packages shared across apps/packages.
+
+- If a dependency is used in **2+** workspace packages, add/update the version
+  only in `workspaces.catalog` and declare `"pkg": "catalog:"` in consumers.
+- App-only dependencies stay as local caret ranges in that package.
+- Never use `"latest"` or different majors for the same package name across
+  workspaces.
+- Routine updates: edit the catalog (or one app-only range) → `bun install` →
+  verify with `bun outdated -r` and Turbo checks (`check-types`, `lint`, tests).
+- Prefer one concern per PR: catalog alignment, then safe minors/patches, then
+  each major bump separately.
+
 ## Do not
 
 - **`npx`**, **`npm run`**, **`pnpm`**, **`yarn`** for this project unless the user explicitly asks to debug something that requires them.
 
 ## Rationale
 
-Avoids wrong lockfiles, inconsistent behavior, and wasted time; matches project and user expectations.
+Avoids wrong lockfiles, inconsistent behavior, package skew, and wasted time;
+matches project and user expectations.

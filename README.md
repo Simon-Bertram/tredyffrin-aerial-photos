@@ -23,6 +23,11 @@ bun install
 After changing any `package.json`, run `bun install` again and commit the
 updated `bun.lock` in the same change. CI runs `bun install --frozen-lockfile`.
 
+Shared dependencies are pinned once in root `package.json`
+`workspaces.catalog`; consumers use `"catalog:"`. App-only deps stay local.
+Check drift with `bun outdated -r`. Prefer separate PRs for catalog alignment,
+safe minors/patches, and major bumps.
+
 Then, run the development server:
 
 ```bash

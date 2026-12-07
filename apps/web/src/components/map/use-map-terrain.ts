@@ -1,5 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react";
-import type MapLibreGL from "maplibre-gl";
+import type * as MapLibreGL from "maplibre-gl";
 
 import type { MapTerrainConfig } from "@/components/map/map-types";
 
