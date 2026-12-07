@@ -8,6 +8,7 @@ import type {
 } from "geojson";
 import * as MapLibreGL from "maplibre-gl";
 import type { MarkerOptions, PopupOptions } from "maplibre-gl";
+import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import {
   createContext,
   forwardRef,
@@ -31,6 +32,12 @@ import {
   removeTerrainArtifacts,
   useMapTerrain,
 } from "@/components/map/use-map-terrain";
+
+// Vite hashes the main maplibre chunk, so MapLibre's sibling worker URL
+// (…/maplibre-gl-worker.mjs) is never emitted. Point at the real asset.
+if (typeof window !== "undefined") {
+  MapLibreGL.setWorkerUrl(maplibreWorkerUrl);
+}
 
 const defaultStyles = {
   dark: "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",

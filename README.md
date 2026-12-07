@@ -26,7 +26,8 @@ updated `bun.lock` in the same change. CI runs `bun install --frozen-lockfile`.
 Shared dependencies are pinned once in root `package.json`
 `workspaces.catalog`; consumers use `"catalog:"`. App-only deps stay local.
 Check drift with `bun outdated -r`. Prefer separate PRs for catalog alignment,
-safe minors/patches, and major bumps.
+safe minors/patches, and major bumps. Full workflow:
+[docs/updating-dependencies.md](docs/updating-dependencies.md).
 
 Then, run the development server:
 
