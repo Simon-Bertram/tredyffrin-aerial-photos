@@ -27,7 +27,7 @@
 		"test:e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
 		"test:e2e:install": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install --with-deps chromium",
 		"dev:web": "turbo -F web dev",
-		"predeploy:assert-bun": "bun run ./packages/infra/scripts/debug-bun-probe.ts; $HOME/.bun/bin/bun run ./packages/infra/scripts/assert-bun-version.ts",
+		"predeploy:assert-bun": "$HOME/.bun/bin/bun run ./packages/infra/scripts/assert-bun-version.ts",
 		"predeploy:prerender-check": "PATH=\"$HOME/.bun/bin:$PATH\" bun run predeploy:assert-bun && PATH=\"$HOME/.bun/bin:$PATH\" bun run ./packages/infra/scripts/prerender-safety-check.ts",
 		"deploy": "PATH=\"$HOME/.bun/bin:$PATH\" bun run predeploy:assert-bun && PATH=\"$HOME/.bun/bin:$PATH\" turbo -F @tredyffrin-aerial-photos/infra deploy",
 		"deploy:safe": "PATH=\"$HOME/.bun/bin:$PATH\" bun run predeploy:prerender-check && PATH=\"$HOME/.bun/bin:$PATH\" bun run deploy",
