@@ -46,6 +46,10 @@ coverage
 playwright-report
 test-results
 
+# Perf / audit artifacts (regenerable)
+apps/web/stats.html
+apps/web/lighthouse-*.json
+
 # Misc
 *.tgz
 .cache

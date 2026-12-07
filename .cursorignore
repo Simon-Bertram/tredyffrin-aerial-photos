@@ -1,0 +1,22 @@
+# Project-specific AI noise (Cursor already respects .gitignore + defaults)
+
+# Bundle / perf artifacts (also gitignored)
+apps/web/stats.html
+apps/web/lighthouse-*.json
+
+# Historical plans — prefer current rules/docs; @-mention a plan only if needed
+docs/plans/
+
+# Local tooling residue (belt-and-suspenders with .gitignore)
+.alchemy/
+.wrangler/
+**/.wrangler/
+.turbo/
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Cursor debug dumps
+.cursor/debug-*.log

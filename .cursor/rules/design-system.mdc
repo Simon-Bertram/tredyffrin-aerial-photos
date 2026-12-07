@@ -1,0 +1,43 @@
+---
+description: Curated Manuscript design system for UI work — parchment/ink palette, typography, and layout constraints from docs/DESIGN.md.
+globs: apps/web/src/components/**/*.astro,apps/web/src/components/**/*.tsx,apps/web/src/components/**/*.ts,apps/web/src/components/**/*.css,apps/web/src/layouts/**/*.astro,apps/web/src/layouts/**/*.tsx,apps/web/src/styles/**/*.css,apps/web/src/pages/**/*.astro,apps/web/src/pages/**/*.tsx
+alwaysApply: false
+---
+
+# Design system: The Curated Manuscript
+
+North star: museum / rare-book editorial feel — clinical precision, generous white space, high-contrast typography. Full detail: [`docs/DESIGN.md`](docs/DESIGN.md).
+
+## Surfaces (no 1px section borders)
+
+- Boundaries via tonal shifts only: `surface` (`#fcf9f2`), `surface_container_low` (`#f6f3ec`), `surface_container` (`#f1eee7`), `surface_container_lowest` (`#ffffff`).
+- Recessed areas: `surface_dim` (`#dcdad3`).
+- Ghost border (a11y only): `outline_variant` (`#dcc0be`) at ~20% opacity — never opaque high-contrast borders for sectioning.
+
+## Color
+
+- Primary (burgundy): `#4d0408` / container `#6b1b1b` — CTAs and editorial emphasis.
+- Secondary (navy): `#4e6073` — utility / metadata.
+- Text: `on_background` `#1c1c18` (not pure black); secondary text `on_surface_variant` `#554241`.
+- Avoid bright saturated accents; keep archival watercolor/ink character.
+
+## Typography
+
+- Display / headlines: **Newsreader**.
+- Body / UI / labels: **Public Sans**.
+- Prefer formal clipped radii (`sm` / `0.125rem` or none) — not large rounded pills.
+
+## Elevation
+
+- Prefer tonal layering over heavy shadows. Floating UI: very soft ambient shadow (24–48px blur, 4–6% opacity, tinted with `#1c1c18`).
+- Glass nav/overlays: semi-transparent `surface` + `backdrop-filter: blur(20px)` when appropriate.
+
+## Components
+
+- Cards: no divider lines; `surface_container_low` body; hover → `surface_container_highest` (`#e5e2db`) + ambient shadow; generous padding (≥2rem when it is a card).
+- Prefer not inventing new card chrome unless interaction needs a container.
+
+## Do / don't
+
+- Do: asymmetry, large margins, editorial hierarchy.
+- Don't: purple-gradient AI defaults, dense dashboard chrome in marketing/hero surfaces, 100% black text, oversized corner radii.

@@ -225,9 +225,9 @@ const Carousel_001 = ({
 									) : null}
 								</div>
 							) : null}
-							<div className="bg-surface-dim relative aspect-[4/3] max-h-[280px] min-h-0 w-full flex-1 overflow-hidden md:aspect-auto md:max-h-none md:min-h-[260px]">
+							<div className="bg-surface-dim relative aspect-4/3 max-h-70 min-h-0 w-full flex-1 overflow-hidden md:aspect-auto md:max-h-none md:min-h-65">
 								<img
-									className="h-full w-full object-cover md:min-h-[260px]"
+									className="h-full w-full object-cover md:min-h-65"
 									src={image.src}
 									alt={image.alt}
 									decoding="async"

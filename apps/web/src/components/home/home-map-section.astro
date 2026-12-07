@@ -1,87 +1,70 @@
 ---
-import type { MapLocationRecord } from "@/lib/locations";
-import { HomeMapIsland } from "@/components/home/home-map-island";
-import LoadingDotsFallback from "@/components/home/loading-dots-fallback.astro";
+import { HomeMapIsland } from '@/components/home/home-map-island'
+import LoadingDotsFallback from '@/components/home/loading-dots-fallback.astro'
+import type { MapLocationRecord } from '@/lib/locations'
 
 interface Props {
-  locations: MapLocationRecord[];
-  photoCount: number;
-  updated: string;
+	locations: MapLocationRecord[]
+	photoCount: number
+	updated: string
 }
 
-const { locations, photoCount, updated } = Astro.props;
+const { locations, photoCount, updated } = Astro.props
 ---
 
 <section class="relative mx-auto max-w-7xl pb-16 md:px-10 md:pb-24">
-  <div
-    class="mb-8 flex min-w-0 max-w-full flex-col gap-6 px-6 md:mb-12 md:flex-row md:items-end md:justify-between md:px-0"
-  >
-    <h2
-      class="min-w-0 max-w-full font-display text-[clamp(1.75rem,4vw,2.25rem)] font-light tracking-[-0.01em] wrap-break-word text-foreground md:max-w-md"
-    >
-      The <span class="italic text-primary">map.</span>
-    </h2>
-    <p
-      class="min-w-0 max-w-sm font-display text-sm italic leading-snug wrap-break-word text-on-surface-variant md:text-base md:text-right"
-    >
-      &ldquo;Tap a marker to preview its photographs. Tap a photograph to open
-      that location. On desktop, hover a marker to preview.
-      <br />
-      <a
-        href="#selected-photographs"
-        class="text-on-surface underline underline-offset-4 decoration-1 not-italic hover:text-primary"
-        >View selected photographs below the map.</a
-      >
-    </p>
-  </div>
+	<div class="mb-8 flex max-w-full min-w-0 flex-col gap-6 px-6 md:mb-12 md:flex-row md:items-end md:justify-between md:px-0">
+		<h2 class="font-display text-foreground max-w-full min-w-0 text-[clamp(1.75rem,4vw,2.25rem)] font-light tracking-[-0.01em] wrap-break-word md:max-w-md">
+			The <span class="text-primary italic">map.</span>
+		</h2>
+		<p class="font-display text-on-surface-variant max-w-sm min-w-0 text-sm leading-snug wrap-break-word italic md:text-right md:text-base">
+			&ldquo;Tap a marker to preview its photographs. Tap a photograph to open
+			that location. On desktop, hover a marker to preview.
+			<br />
+			<a
+				href="#selected-photographs"
+				class="text-on-surface hover:text-primary not-italic underline decoration-1 underline-offset-4"
+			>
+				View selected photographs below the map.
+			</a>
+		</p>
+	</div>
 
-  <div
-    class="md:bg-surface-container-low md:p-4 md:shadow-[0_32px_48px_color-mix(in_srgb,var(--on-surface)_5%,transparent)]"
-  >
-    {
-      locations.length > 0 ? (
-        <div class="relative h-[72dvh] min-h-[420px] w-full max-w-full md:h-[75vh] md:min-h-[320px]">
-          <HomeMapIsland client:idle={{ timeout: 1200 }} locations={locations}>
-            <div slot="fallback" class="absolute inset-0">
-              <LoadingDotsFallback variant="map" />
-            </div>
-          </HomeMapIsland>
-        </div>
-      ) : (
-        <p class="p-16 text-center font-display italic text-on-surface-variant">
-          The atlas is unfurled, yet bears no markings. Add locations in Sanity
-          Studio to begin.
-        </p>
-      )
-    }
-  </div>
-  <dl
-    class="mt-12 flex flex-wrap items-center gap-2 px-6 md:mt-20 md:px-0"
-    aria-label="Collection at a glance"
-  >
-    <dt class="sr-only">Locations</dt>
-    <dd
-      class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1.5 font-sans text-sm uppercase tracking-[0.16em]"
-    >
-      {locations.length} Locations
-    </dd>
-    <dt class="sr-only">Photographs</dt>
-    <dd
-      class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1.5 font-sans text-sm uppercase tracking-[0.16em]"
-    >
-      {photoCount} Photographs
-    </dd>
-    <dt class="sr-only">Region</dt>
-    <dd
-      class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1.5 font-sans text-sm uppercase tracking-[0.16em]"
-    >
-      Chester County, PA
-    </dd>
-    <dt class="sr-only">As of</dt>
-    <dd
-      class="px-3 py-1.5 font-sans text-sm uppercase tracking-[0.16em] text-on-surface-variant"
-    >
-      As of {updated}
-    </dd>
-  </dl>
+	<div class="md:bg-surface-container-low md:p-4 md:shadow-[0_32px_48px_color-mix(in_srgb,var(--on-surface)_5%,transparent)]">
+		{locations.length > 0 ? (
+			<div class="relative h-[72dvh] min-h-105 w-full max-w-full md:h-[75vh] md:min-h-80">
+				<HomeMapIsland client:idle={{ timeout: 1200 }} locations={locations}>
+					<div slot="fallback" class="absolute inset-0">
+						<LoadingDotsFallback variant="map" />
+					</div>
+				</HomeMapIsland>
+			</div>
+		) : (
+			<p class="font-display text-on-surface-variant p-16 text-center italic">
+				The atlas is unfurled, yet bears no markings. Add locations in Sanity
+				Studio to begin.
+			</p>
+		)}
+	</div>
+	<dl
+		class="mt-12 flex flex-wrap items-center gap-2 px-6 md:mt-20 md:px-0"
+		aria-label="Collection at a glance"
+	>
+		<dt class="sr-only">Locations</dt>
+		<dd class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1.5 font-sans text-sm tracking-[0.16em] uppercase">
+			{locations.length} Locations
+		</dd>
+		<dt class="sr-only">Photographs</dt>
+		<dd class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1.5 font-sans text-sm tracking-[0.16em] uppercase">
+			{photoCount} Photographs
+		</dd>
+		<dt class="sr-only">Region</dt>
+		<dd class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1.5 font-sans text-sm tracking-[0.16em] uppercase">
+			Chester County, PA
+		</dd>
+		<dt class="sr-only">As of</dt>
+		<dd class="text-on-surface-variant px-3 py-1.5 font-sans text-sm tracking-[0.16em] uppercase">
+			As of {updated}
+		</dd>
+	</dl>
 </section>

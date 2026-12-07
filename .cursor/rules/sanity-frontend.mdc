@@ -1,0 +1,47 @@
+---
+description: Sanity client, GROQ, Zod validation, and mapping conventions for the Astro frontend.
+globs: apps/web/src/lib/sanity/**/*,apps/web/src/lib/sanity-*.ts,apps/web/src/lib/locations.ts,apps/web/src/lib/selected-photo-collections.ts,apps/web/src/lib/header-sanity-data.ts,apps/web/src/lib/place-collections.ts
+alwaysApply: false
+---
+
+# Sanity frontend (this repo)
+
+Concise reference: [`docs/sanity-integration.md`](docs/sanity-integration.md).
+
+## Data flow
+
+```text
+Page (SSR) → repository → getSanityClient().fetch(GROQ)
+  → Zod parse → map to UI model → components
+```
+
+Keep Sanity field names (`slug.current`, `lng`, asset refs) out of React/Astro UI components — map in `apps/web/src/lib/sanity/*` / repository helpers.
+
+## Client
+
+- Singleton via `getSanityClient()` in `apps/web/src/lib/sanity/client.ts`.
+- Env from `astro:env/server`: `PUBLIC_SANITY_PROJECT_ID`, `PUBLIC_SANITY_DATASET`, optional `SANITY_API_READ_TOKEN`.
+- `useCdn: !hasToken`; never expose the read token to the browser.
+- Pin `apiVersion` (currently `2024-01-01`). After Astro env schema changes, run `astro sync`.
+
+## GROQ
+
+- One shared projection for list + detail so shapes do not diverge.
+- Parameterize filters (`$slug`); use `[0]` for single docs.
+- Query image objects with `asset` (not a prebuilt URL only) so `@sanity/image-url` can transform/crop.
+
+## Images
+
+- Require `photo.asset._ref` before building URLs.
+- Widths used here: map primary ~1200, tooltip preview ~800, detail ~1600; use `auto('format')`.
+
+## Validation & mapping
+
+1. Fetch → `unknown` / `unknown[]`.
+2. Zod `safeParse` per document / nested item — skip bad blocks, do not crash the page.
+3. Map to UI types (slugs, lat/lng, display years, `src` URLs).
+4. Log validation failures server-side only.
+
+## Themes / collections
+
+Selected-photo buckets and `/themes/*` behavior: [`docs/selected-photo-collections.md`](docs/selected-photo-collections.md).
