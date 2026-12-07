@@ -12,20 +12,20 @@ interface Props {
 const { locations, photoCount, updated } = Astro.props;
 ---
 
-<section class="relative mx-auto max-w-7xl px-6 pb-16 md:px-10 md:pb-24">
+<section class="relative mx-auto max-w-7xl pb-16 md:px-10 md:pb-24">
   <div
-    class="mb-8 flex flex-col gap-6 md:mb-12 md:flex-row md:items-end md:justify-between"
+    class="mb-8 flex min-w-0 max-w-full flex-col gap-6 px-6 md:mb-12 md:flex-row md:items-end md:justify-between md:px-0"
   >
     <h2
-      class="font-display text-[clamp(1.75rem,4vw,2.25rem)] font-light tracking-[-0.01em] text-foreground md:max-w-md"
+      class="min-w-0 max-w-full font-display text-[clamp(1.75rem,4vw,2.25rem)] font-light tracking-[-0.01em] wrap-break-word text-foreground md:max-w-md"
     >
       The <span class="italic text-primary">map.</span>
     </h2>
     <p
-      class="max-w-sm font-display italic leading-snug text-on-surface-variant md:text-right"
+      class="min-w-0 max-w-sm font-display text-sm italic leading-snug wrap-break-word text-on-surface-variant md:text-base md:text-right"
     >
-      &ldquo;Tap a marker to open that location&rsquo;s photographs and details,
-      or hover to preview them.
+      &ldquo;Tap a marker to preview its photographs. Tap a photograph to open
+      that location. On desktop, hover a marker to preview.
       <br />
       <a
         href="#selected-photographs"
@@ -36,11 +36,11 @@ const { locations, photoCount, updated } = Astro.props;
   </div>
 
   <div
-    class="bg-surface-container-low p-3 shadow-[0_32px_48px_color-mix(in_srgb,var(--on-surface)_5%,transparent)] md:p-4"
+    class="md:bg-surface-container-low md:p-4 md:shadow-[0_32px_48px_color-mix(in_srgb,var(--on-surface)_5%,transparent)]"
   >
     {
       locations.length > 0 ? (
-        <div class="relative min-h-[320px] h-[55vh] max-h-128 sm:h-[60vh] md:h-[75vh] md:max-h-none">
+        <div class="relative h-[72dvh] min-h-[420px] w-full max-w-full md:h-[75vh] md:min-h-[320px]">
           <HomeMapIsland client:idle={{ timeout: 1200 }} locations={locations}>
             <div slot="fallback" class="absolute inset-0">
               <LoadingDotsFallback variant="map" />
@@ -56,30 +56,30 @@ const { locations, photoCount, updated } = Astro.props;
     }
   </div>
   <dl
-    class="mt-12 flex flex-wrap items-center gap-2 md:mt-20"
+    class="mt-12 flex flex-wrap items-center gap-2 px-6 md:mt-20 md:px-0"
     aria-label="Collection at a glance"
   >
     <dt class="sr-only">Locations</dt>
     <dd
-      class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1.5 font-sans text-[11px] uppercase tracking-[0.16em]"
+      class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1.5 font-sans text-sm uppercase tracking-[0.16em]"
     >
       {locations.length} Locations
     </dd>
     <dt class="sr-only">Photographs</dt>
     <dd
-      class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1.5 font-sans text-[11px] uppercase tracking-[0.16em]"
+      class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1.5 font-sans text-sm uppercase tracking-[0.16em]"
     >
       {photoCount} Photographs
     </dd>
     <dt class="sr-only">Region</dt>
     <dd
-      class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1.5 font-sans text-[11px] uppercase tracking-[0.16em]"
+      class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1.5 font-sans text-sm uppercase tracking-[0.16em]"
     >
       Chester County, PA
     </dd>
     <dt class="sr-only">As of</dt>
     <dd
-      class="px-3 py-1.5 font-sans text-[11px] uppercase tracking-[0.16em] text-on-surface-variant"
+      class="px-3 py-1.5 font-sans text-sm uppercase tracking-[0.16em] text-on-surface-variant"
     >
       As of {updated}
     </dd>

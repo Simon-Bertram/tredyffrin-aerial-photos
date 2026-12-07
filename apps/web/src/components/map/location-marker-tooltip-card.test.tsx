@@ -108,4 +108,32 @@ describe("LocationMarkerTooltipCard", () => {
 
     expect(screen.getByText("No plate on file")).toBeTruthy();
   });
+
+  it("shows sheet CTA and toggles details without navigating", () => {
+    const onNavigate = vi.fn();
+    const onClose = vi.fn();
+
+    render(
+      <LocationMarkerTooltipCard
+        location={baseLocation}
+        detailPath="/locations/paoli"
+        isOnImagery={false}
+        onNavigate={onNavigate}
+        variant="sheet"
+        onClose={onClose}
+      />,
+    );
+
+    expect(screen.queryByText("Historic aerial captures")).toBeNull();
+
+    fireEvent.click(screen.getByTestId("location-details-toggle"));
+    expect(screen.getByText("Historic aerial captures")).toBeTruthy();
+    expect(onNavigate).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByTestId("location-preview-close"));
+    expect(onClose).toHaveBeenCalled();
+
+    fireEvent.click(screen.getByTestId("location-open-cta"));
+    expect(onNavigate).toHaveBeenCalledWith("/locations/paoli");
+  });
 });

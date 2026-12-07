@@ -9,10 +9,14 @@ import type { MapStyleControlProps } from "@/components/map/map-types";
 import { useMap } from "@/components/ui/map";
 
 const positionClasses = {
-  "top-left": "top-2 left-2 sm:top-3 sm:left-3",
-  "top-right": "top-2 right-2 sm:top-3 sm:right-3",
-  "bottom-left": "bottom-2 left-2 sm:bottom-3 sm:left-3",
-  "bottom-right": "bottom-10 right-2 sm:bottom-12 sm:right-3",
+  "top-left":
+    "top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))] sm:top-3 sm:left-3",
+  "top-right":
+    "top-[max(0.5rem,env(safe-area-inset-top))] right-[max(0.5rem,env(safe-area-inset-right))] sm:top-3 sm:right-3",
+  "bottom-left":
+    "bottom-[max(0.5rem,env(safe-area-inset-bottom))] left-[max(0.5rem,env(safe-area-inset-left))] sm:bottom-3 sm:left-3",
+  "bottom-right":
+    "bottom-[max(2.5rem,env(safe-area-inset-bottom))] right-[max(0.5rem,env(safe-area-inset-right))] sm:bottom-12 sm:right-3",
 };
 
 function MapStyleControls({
@@ -49,7 +53,7 @@ function MapStyleControls({
             type="button"
             onClick={() => onStyleChange(option.id)}
             className={cn(
-              "px-2 py-1 text-[10px] font-sans font-semibold uppercase tracking-[0.14em] sm:px-2.5 sm:text-[11px]",
+              "min-h-11 px-2.5 py-2 text-xs font-sans font-semibold uppercase tracking-[0.14em] sm:min-h-0 sm:px-2.5 sm:py-1 sm:text-[11px]",
               "transition-colors duration-150",
               isActive
                 ? "bg-primary text-primary-foreground"
@@ -59,6 +63,7 @@ function MapStyleControls({
                   ),
             )}
             aria-pressed={isActive}
+            aria-label={`Map style: ${option.label}`}
           >
             {option.label}
           </button>
@@ -72,13 +77,13 @@ function MapStyleControls({
         type="button"
         onClick={handleResetView}
         className={cn(
-          "p-1 transition-colors duration-150 sm:p-1.5",
+          "flex size-11 items-center justify-center transition-colors duration-150 sm:size-auto sm:p-1.5",
           "text-on-surface-variant",
           "hover:bg-surface-container hover:text-on-surface",
         )}
         aria-label="Reset map view"
       >
-        <RotateCcw className="size-3 sm:size-3.5" strokeWidth={1.75} />
+        <RotateCcw className="size-3.5 sm:size-3.5" strokeWidth={1.75} />
       </button>
     </div>
   );

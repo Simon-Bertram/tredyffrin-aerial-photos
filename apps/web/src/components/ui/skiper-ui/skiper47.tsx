@@ -35,18 +35,18 @@ export type Carousel001BreakpointConfig = {
 export type Carousel001Breakpoints = Record<number, Carousel001BreakpointConfig>;
 
 const navButtonClass =
-  "flex size-10 items-center justify-center rounded-none bg-surface-container-low text-on-surface [--swiper-navigation-color:var(--on-surface)] shadow-[0_12px_24px_color-mix(in_srgb,var(--on-surface)_4%,transparent)] transition-colors after:hidden hover:bg-primary hover:text-white hover:[--swiper-navigation-color:white]";
+  "flex size-11 items-center justify-center rounded-none bg-surface-container-low text-on-surface [--swiper-navigation-color:var(--on-surface)] shadow-[0_12px_24px_color-mix(in_srgb,var(--on-surface)_4%,transparent)] transition-colors after:hidden hover:bg-primary hover:text-white hover:[--swiper-navigation-color:white] sm:size-10";
 
 export const buildDefaultCarousel001Breakpoints = (
   spaceBetween: number,
 ): Carousel001Breakpoints => ({
   480: {
-    slidesPerView: 1.4,
-    spaceBetween: Math.max(14, Math.round(spaceBetween * 0.55)),
+    slidesPerView: 1.25,
+    spaceBetween: Math.max(12, Math.round(spaceBetween * 0.4)),
   },
   640: {
-    slidesPerView: 1.85,
-    spaceBetween: Math.max(18, Math.round(spaceBetween * 0.72)),
+    slidesPerView: 1.35,
+    spaceBetween: Math.max(14, Math.round(spaceBetween * 0.55)),
   },
   768: {
     slidesPerView: 2.2,
@@ -66,7 +66,7 @@ export const buildDefaultCarousel001Breakpoints = (
   },
 });
 
-export const defaultCarousel001SlidesPerView = 1.1;
+export const defaultCarousel001SlidesPerView = 1.15;
 export const defaultCarousel001SlidesPerGroup = 1;
 
 const Carousel_001 = ({
@@ -115,13 +115,20 @@ const Carousel_001 = ({
   const css = `
   .Carousal_001 {
     padding-bottom: 50px !important;
+    overflow: hidden;
   }
   .Carousal_001 .swiper-pagination-bullet {
     background: color-mix(in srgb, var(--on-surface) 35%, transparent);
     opacity: 1;
+    margin: 0 !important;
   }
   .Carousal_001 .swiper-pagination-bullet-active {
     background: var(--primary);
+  }
+  .Carousal_001 .swiper-pagination-bullet {
+    box-sizing: content-box;
+    padding: 14px;
+    background-clip: content-box;
   }
   `;
   return (
@@ -132,12 +139,12 @@ const Carousel_001 = ({
         duration: 0.3,
         delay: 0.5,
       }}
-      className={cn("relative w-full max-w-4xl", className)}
+      className={cn("relative w-full max-w-4xl overflow-hidden", className)}
     >
       <style>{css}</style>
 
       <Swiper
-        spaceBetween={Math.max(12, Math.round(spaceBetween * 0.5))}
+        spaceBetween={Math.max(10, Math.round(spaceBetween * 0.35))}
         breakpoints={carouselBreakpoints}
         autoplay={{
           delay: delayMs,
@@ -158,8 +165,8 @@ const Carousel_001 = ({
           rotate: 0,
           slideShadows: false,
           stretch: 0,
-          depth: 100,
-          modifier: 2.5,
+          depth: 70,
+          modifier: 1.8,
         }}
         pagination={
           showPagination
@@ -183,7 +190,7 @@ const Carousel_001 = ({
           <SwiperSlide
             key={`${image.src}-${index}`}
             virtualIndex={index}
-            className="h-auto! w-full border border-outline-variant/30"
+            className="h-auto! max-w-full overflow-hidden border border-outline-variant/30"
           >
             <div
               role={onSlideClick ? "button" : undefined}
@@ -197,7 +204,7 @@ const Carousel_001 = ({
                 }
               }}
               className={cn(
-                "flex h-full min-h-[280px] flex-col outline-none",
+                "flex h-full min-h-0 flex-col outline-none",
                 onSlideClick &&
                   "cursor-pointer focus-visible:ring-1 focus-visible:ring-primary",
               )}
@@ -205,7 +212,7 @@ const Carousel_001 = ({
               {image.title || image.year ? (
                 <div className="m-2 shrink-0 px-1 text-center">
                   {image.title ? (
-                    <p className="line-clamp-2 font-display text-sm leading-snug text-on-surface md:text-base">
+                    <p className="line-clamp-2 font-display text-sm leading-snug wrap-break-word text-on-surface md:text-base">
                       {image.title}
                     </p>
                   ) : null}
@@ -216,9 +223,9 @@ const Carousel_001 = ({
                   ) : null}
                 </div>
               ) : null}
-              <div className="relative min-h-[220px] flex-1 overflow-hidden bg-surface-dim md:min-h-[260px]">
+              <div className="relative aspect-[4/3] max-h-[280px] min-h-0 w-full flex-1 overflow-hidden bg-surface-dim md:aspect-auto md:max-h-none md:min-h-[260px]">
                 <img
-                  className="h-full min-h-[220px] w-full object-cover md:min-h-[260px]"
+                  className="h-full w-full object-cover md:min-h-[260px]"
                   src={image.src}
                   alt={image.alt}
                   decoding="async"

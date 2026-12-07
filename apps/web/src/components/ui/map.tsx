@@ -920,10 +920,14 @@ type MapControlsProps = {
 };
 
 const positionClasses = {
-  "top-left": "top-2 left-2 sm:top-3 sm:left-3",
-  "top-right": "top-2 right-2 sm:top-3 sm:right-3",
-  "bottom-left": "bottom-2 left-2 sm:bottom-3 sm:left-3",
-  "bottom-right": "bottom-8 right-2 sm:bottom-10 sm:right-3",
+  "top-left":
+    "top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))] sm:top-3 sm:left-3",
+  "top-right":
+    "top-[max(0.5rem,env(safe-area-inset-top))] right-[max(0.5rem,env(safe-area-inset-right))] sm:top-3 sm:right-3",
+  "bottom-left":
+    "bottom-[max(0.5rem,env(safe-area-inset-bottom))] left-[max(0.5rem,env(safe-area-inset-left))] sm:bottom-3 sm:left-3",
+  "bottom-right":
+    "bottom-[max(2rem,env(safe-area-inset-bottom))] right-[max(0.5rem,env(safe-area-inset-right))] sm:bottom-10 sm:right-3",
 };
 
 function ControlGroup({ children }: { children: React.ReactNode }) {
@@ -951,7 +955,7 @@ function ControlButton({
       aria-label={label}
       type="button"
       className={cn(
-        "hover:bg-accent dark:hover:bg-accent/40 flex size-7 items-center justify-center transition-colors sm:size-8",
+        "hover:bg-accent dark:hover:bg-accent/40 flex size-11 items-center justify-center transition-colors sm:size-8",
         disabled && "pointer-events-none cursor-not-allowed opacity-50",
       )}
       disabled={disabled}

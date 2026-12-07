@@ -96,7 +96,7 @@ function safeJsonLd(value: Record<string, unknown>): string {
     }
   </head>
   <body
-    class="grid min-h-screen grid-rows-[auto_1fr_auto] bg-background text-foreground antialiased"
+    class="grid min-h-screen max-w-full grid-rows-[auto_1fr_auto] overflow-x-hidden bg-background text-foreground antialiased"
   >
     <a
       href="#main-content"
@@ -105,7 +105,9 @@ function safeJsonLd(value: Record<string, unknown>): string {
       Skip to content
     </a>
     <Header />
-    <slot />
+    <div class="min-w-0">
+      <slot />
+    </div>
     <Footer />
   </body>
 </html>
